@@ -23,15 +23,8 @@ public class CardapioReal implements ConsultaCardapio {
         bebidas.adicionar(refrigerante);
         bebidas.adicionar(suco);
 
-        Categoria combos = new Categoria("Combos");
-        Combo comboClassico = new Combo("Combo Clássico", new BigDecimal("0.10"));
-        comboClassico.adicionar(hamburguer);
-        comboClassico.adicionar(refrigerante);
-        combos.adicionar(comboClassico);
-
         cardapio.adicionar(lanches);
         cardapio.adicionar(bebidas);
-        cardapio.adicionar(combos);
         return cardapio;
     }
 

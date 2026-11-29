@@ -1,7 +1,7 @@
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** Composite: folha. Um produto simples do cardápio (lanche, bebida, sobremesa). */
+/** Composite: folha. Um produto simples do cardápio (lanche, bebida, sobremesa, batata). */
 public class Item extends ComponenteCardapio {
 
     private final String nome;

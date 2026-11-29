@@ -2,7 +2,7 @@ import java.math.BigDecimal;
 
 /**
  * Decorator: componente concreto. É o lanche base (pão, carne e queijo),
- * que os adicionais embrulham.
+ * que pode ser decorado com adicionais.
  */
 public class Hamburguer extends Lanche {
 

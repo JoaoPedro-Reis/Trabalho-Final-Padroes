@@ -3,7 +3,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Composite: componente comum a folhas (Item) e compostos (Categoria, Combo).
+ * Composite: contrato comum a folhas (Item) e compostos (Categoria).
  * Também é a base do Decorator (AdicionalDecorator).
  */
 public abstract class ComponenteCardapio {

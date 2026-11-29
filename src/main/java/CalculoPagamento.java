@@ -1,6 +1,6 @@
 import java.math.BigDecimal;
 
-/** Strategy: cada forma de pagamento define como o valor final é calculado. */
+/** Strategy: o valor final é calculado de acordo com cada forma de pagamento */
 public interface CalculoPagamento {
 
     BigDecimal calcular(BigDecimal valor, int parcelas);
