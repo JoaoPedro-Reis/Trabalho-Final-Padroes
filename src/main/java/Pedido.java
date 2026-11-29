@@ -8,6 +8,8 @@ import java.util.List;
  * Template Method: calcularTotal() é o esqueleto; calcularTaxaEntrega() é o passo variável.
  * Prototype: clonar() copia o pedido (usado para repetir um pedido anterior).
  * Memento: o Pedido é o Originator (cria e restaura mementos de seu estado editável).
+ * State: o Pedido é o contexto; o comportamento de avançar/cancelar vem do EstadoPedido atual.
+ * Observer: o Pedido é o subject; os observadores são avisados a cada mudança de estado.
  */
 public abstract class Pedido implements Cloneable {
 
@@ -18,6 +20,8 @@ public abstract class Pedido implements Cloneable {
     private double distanciaKm;
     private BigDecimal totalPago = BigDecimal.ZERO;
     private HistoricoPedido historico = new HistoricoPedido();
+    private EstadoPedido estado = new Aprovado();
+    private List<ObservadorPedido> observadores = new ArrayList<>();
 
     public int getNumero() {
         return numero;
@@ -36,6 +40,7 @@ public abstract class Pedido implements Cloneable {
     }
 
     public void adicionarItem(ComponenteCardapio item) {
+        exigirEdicao();
         if (item == null) {
             throw new IllegalArgumentException("Item nulo");
         }
@@ -43,6 +48,7 @@ public abstract class Pedido implements Cloneable {
     }
 
     public boolean removerItem(ComponenteCardapio item) {
+        exigirEdicao();
         return itens.remove(item);
     }
 
@@ -64,6 +70,7 @@ public abstract class Pedido implements Cloneable {
     }
 
     public void setObservacao(String observacao) {
+        exigirEdicao();
         this.observacao = observacao;
     }
 
@@ -89,6 +96,11 @@ public abstract class Pedido implements Cloneable {
     /** Passo variável do Template Method. */
     public abstract BigDecimal calcularTaxaEntrega();
 
+    /** Gancho do Template Method: retirada sobrescreve para false (não há rota nem entregador). */
+    public boolean isEntrega() {
+        return true;
+    }
+
     public String getTipo() {
         return "Pedido";
     }
@@ -97,6 +109,7 @@ public abstract class Pedido implements Cloneable {
         return getTipo() + "{" +
                 "numero=" + numero +
                 ", cliente='" + nomeCliente + '\'' +
+                ", estado=" + estado.getNome() +
                 ", total=" + calcularTotal() +
                 '}';
     }
@@ -112,18 +125,67 @@ public abstract class Pedido implements Cloneable {
         this.totalPago = calculadora.calcular(calculo);
     }
 
+    // ---------------------------------------------------------------- State
+
+    public EstadoPedido getEstado() {
+        return estado;
+    }
+
+    /** Avança para o próximo estado (quem decide qual é o estado atual). */
+    public void avancar() {
+        estado.avancar(this);
+    }
+
+    public void cancelar() {
+        estado.cancelar(this);
+    }
+
+    /** Usado pelos estados para trocar o estado do pedido. Avisa os observadores. */
+    public void setEstado(EstadoPedido novoEstado) {
+        this.estado = novoEstado;
+        notificar();
+    }
+
+    private void exigirEdicao() {
+        if (!estado.podeEditar()) {
+            throw new IllegalStateException("Pedido " + estado.getNome() + " não pode mais ser editado");
+        }
+    }
+
+    // ---------------------------------------------------------------- Observer
+
+    public void adicionarObservador(ObservadorPedido observador) {
+        if (observador == null) {
+            throw new IllegalArgumentException("Observador nulo");
+        }
+        observadores.add(observador);
+    }
+
+    public void removerObservador(ObservadorPedido observador) {
+        observadores.remove(observador);
+    }
+
+    private void notificar() {
+        for (ObservadorPedido observador : new ArrayList<>(observadores)) {
+            observador.atualizar(this);
+        }
+    }
+
     // ---------------------------------------------------------------- Prototype
 
     /**
      * Cria uma cópia do pedido, do mesmo tipo (entrega ou retirada). A lista de itens é copiada
      * (alterar a cópia não afeta o original). Os itens em si são compartilhados, pois não mudam.
-     * A cópia nasce como um pedido novo: sem número, sem pagamento e com histórico vazio.
+     * A cópia nasce como um pedido novo: sem número, sem pagamento, no estado Aprovado,
+     * sem observadores e com histórico vazio.
      */
     public Pedido clonar() {
         try {
             Pedido copia = (Pedido) super.clone();
             copia.itens = new ArrayList<>(this.itens);
             copia.historico = new HistoricoPedido();
+            copia.observadores = new ArrayList<>();
+            copia.estado = new Aprovado();
             copia.numero = 0;
             copia.totalPago = BigDecimal.ZERO;
             return copia;
@@ -139,8 +201,9 @@ public abstract class Pedido implements Cloneable {
         return new PedidoMemento(itens, observacao);
     }
 
-    /** Volta o pedido ao estado da foto. */
+    /** Volta o pedido ao estado da foto. Só é permitido enquanto o pedido pode ser editado. */
     public void restaurar(PedidoMemento memento) {
+        exigirEdicao();
         this.itens = new ArrayList<>(memento.getItens());
         this.observacao = memento.getObservacao();
     }
@@ -152,6 +215,7 @@ public abstract class Pedido implements Cloneable {
 
     /** Volta ao último estado salvo. */
     public void desfazer() {
+        exigirEdicao();
         restaurar(historico.desfazer());
     }
 

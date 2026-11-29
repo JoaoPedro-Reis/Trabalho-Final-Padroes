@@ -8,6 +8,11 @@ public class PedidoRetirada extends Pedido {
     }
 
     @Override
+    public boolean isEntrega() {
+        return false;
+    }
+
+    @Override
     public String getTipo() {
         return "PedidoRetirada";
     }
