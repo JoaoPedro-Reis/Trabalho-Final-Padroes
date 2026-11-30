@@ -1,15 +1,12 @@
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Optional;
 
 /**
  * Proxy virtual: só cria o CardapioReal na primeira vez que alguém precisa dele
- * (carregamento lazy) e guarda em cache o resultado das buscas por nome.
+ * (carregamento lazy). Depois disso apenas repassa as chamadas.
  */
 public class CardapioProxy implements ConsultaCardapio {
 
     private CardapioReal real;
-    private final Map<String, Optional<ComponenteCardapio>> cache = new HashMap<>();
 
     private CardapioReal real() {
         if (real == null) {
@@ -29,9 +26,6 @@ public class CardapioProxy implements ConsultaCardapio {
 
     @Override
     public Optional<ComponenteCardapio> buscarPorNome(String nome) {
-        if (nome == null) {
-            throw new IllegalArgumentException("Nome nulo");
-        }
-        return cache.computeIfAbsent(nome.toLowerCase(), chave -> real().buscarPorNome(nome));
+        return real().buscarPorNome(nome);
     }
 }

@@ -121,8 +121,10 @@ public abstract class Pedido implements Cloneable {
 
     /** O cliente escolhe a estratégia (Pix, Dinheiro, Débito, Crédito...). */
     public void pagar(CalculoPagamento calculo, int parcelas) {
-        CalculadoraPagamento calculadora = new CalculadoraPagamento(calcularTotal(), parcelas);
-        this.totalPago = calculadora.calcular(calculo);
+        if (calculo == null) {
+            throw new IllegalArgumentException("Forma de pagamento inválida");
+        }
+        this.totalPago = calculo.calcular(calcularTotal(), parcelas);
     }
 
     // ---------------------------------------------------------------- State
