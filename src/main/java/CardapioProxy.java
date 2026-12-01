@@ -4,7 +4,7 @@ import java.util.Optional;
  * Proxy virtual: só cria o CardapioReal na primeira vez que alguém precisa dele
  * (carregamento lazy). Depois disso apenas repassa as chamadas.
  */
-public class CardapioProxy implements ConsultaCardapio {
+public class CardapioProxy implements IConsultaCardapio {
 
     private CardapioReal real;
 

@@ -14,9 +14,4 @@ public class Pronto extends EstadoPedido {
             pedido.setEstado(new Entregue());
         }
     }
-
-    @Override
-    public void cancelar(Pedido pedido) {
-        pedido.setEstado(new Cancelado());
-    }
 }

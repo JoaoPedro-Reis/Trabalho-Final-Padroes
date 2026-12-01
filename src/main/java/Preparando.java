@@ -10,9 +10,4 @@ public class Preparando extends EstadoPedido {
     public void avancar(Pedido pedido) {
         pedido.setEstado(new Pronto());
     }
-
-    @Override
-    public void cancelar(Pedido pedido) {
-        pedido.setEstado(new Cancelado());
-    }
 }

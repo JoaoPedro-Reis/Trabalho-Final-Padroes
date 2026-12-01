@@ -29,26 +29,15 @@ public class StateTest {
         assertEquals("Entregue", pedido.getEstado().getNome());
     }
 
-    @Test
-    public void devePermitirCancelarSomenteAteFicarPronto() {
-        Pedido preparando = new PedidoEntrega();
-        preparando.avancar();
-        preparando.cancelar();
-        assertEquals("Cancelado", preparando.getEstado().getNome());
-
-        Pedido emRota = new PedidoEntrega();
-        emRota.avancar();
-        emRota.avancar();
-        emRota.avancar();
-        assertThrows(IllegalStateException.class, () -> emRota.cancelar());
-    }
 
     @Test
     public void naoDeveAvancarDeEstadoFinal() {
-        Pedido cancelado = new PedidoEntrega();
-        cancelado.cancelar();
+        Pedido entregue = new PedidoRetirada();
+        entregue.avancar();
+        entregue.avancar();
+        entregue.avancar(); // Aprovado -> Preparando -> Pronto -> Entregue
 
-        assertThrows(IllegalStateException.class, () -> cancelado.avancar());
+        assertThrows(IllegalStateException.class, () -> entregue.avancar());
     }
 
     @Test

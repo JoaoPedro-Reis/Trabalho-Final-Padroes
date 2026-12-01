@@ -1,7 +1,7 @@
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public class PagamentoCredito implements CalculoPagamento {
+public class PagamentoCredito implements ICalculoPagamento {
 
     private static final BigDecimal JUROS_POR_PARCELA = new BigDecimal("0.02"); // 2% por parcela
 

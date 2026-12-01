@@ -1,7 +1,7 @@
 import java.util.Optional;
 
 /** Interface comum ao sujeito real e ao Proxy do cardápio. */
-public interface ConsultaCardapio {
+public interface IConsultaCardapio {
 
     ComponenteCardapio getRaiz();
 

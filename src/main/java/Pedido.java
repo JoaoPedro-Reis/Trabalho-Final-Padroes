@@ -8,7 +8,7 @@ import java.util.List;
  * Template Method: calcularTotal() é o esqueleto; calcularTaxaEntrega() é o passo variável.
  * Prototype: clonar() copia o pedido (usado para repetir um pedido anterior).
  * Memento: o Pedido é o Originator (cria e restaura mementos de seu estado editável).
- * State: o Pedido é o contexto; o comportamento de avançar/cancelar vem do EstadoPedido atual.
+ * State: o Pedido é o contexto; o comportamento de avançar vem do EstadoPedido atual.
  * Observer: o Pedido é o subject; os observadores são avisados a cada mudança de estado.
  */
 public abstract class Pedido implements Cloneable {
@@ -20,7 +20,7 @@ public abstract class Pedido implements Cloneable {
     private BigDecimal totalPago = BigDecimal.ZERO;
     private HistoricoPedido historico = new HistoricoPedido();
     private EstadoPedido estado = new Aprovado();
-    private List<ObservadorPedido> observadores = new ArrayList<>();
+    private List<IObservadorPedido> observadores = new ArrayList<>();
 
     public int getNumero() {
         return numero;
@@ -105,11 +105,11 @@ public abstract class Pedido implements Cloneable {
     }
 
     /** Pagamento à vista (1 parcela). */
-    public void pagar(CalculoPagamento calculo) {
+    public void pagar(ICalculoPagamento calculo) {
         pagar(calculo, 1);
     }
 
-    public void pagar(CalculoPagamento calculo, int parcelas) {
+    public void pagar(ICalculoPagamento calculo, int parcelas) {
         if (calculo == null) {
             throw new IllegalArgumentException("Forma de pagamento inválida");
         }
@@ -127,9 +127,6 @@ public abstract class Pedido implements Cloneable {
         estado.avancar(this);
     }
 
-    public void cancelar() {
-        estado.cancelar(this);
-    }
 
     /** Usado pelos estados para trocar o estado do pedido. Avisa os observadores. */
     public void setEstado(EstadoPedido novoEstado) {
@@ -145,7 +142,7 @@ public abstract class Pedido implements Cloneable {
 
     // ---------------------------------------------------------------- Observer
 
-    public void adicionarObservador(ObservadorPedido observador) {
+    public void adicionarObservador(IObservadorPedido observador) {
         if (observador == null) {
             throw new IllegalArgumentException("Observador nulo");
         }
@@ -153,7 +150,7 @@ public abstract class Pedido implements Cloneable {
     }
 
     private void notificar() {
-        for (ObservadorPedido observador : new ArrayList<>(observadores)) {
+        for (IObservadorPedido observador : new ArrayList<>(observadores)) {
             observador.atualizar(this);
         }
     }

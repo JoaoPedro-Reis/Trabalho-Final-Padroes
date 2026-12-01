@@ -2,7 +2,7 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 /** Proxy: sujeito real. Montar o cardápio simula uma carga custosa (ex.: leitura do banco). */
-public class CardapioReal implements ConsultaCardapio {
+public class CardapioReal implements IConsultaCardapio {
 
     private final Categoria raiz;
 

@@ -2,7 +2,7 @@
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public class PagamentoDinheiroPix implements CalculoPagamento {
+public class PagamentoDinheiroPix implements ICalculoPagamento {
 
     @Override
     public BigDecimal calcular(BigDecimal valor, int parcelas) {

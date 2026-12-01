@@ -14,8 +14,4 @@ public abstract class EstadoPedido {
     public void avancar(Pedido pedido) {
         throw new IllegalStateException("Pedido " + getNome() + " não pode avançar");
     }
-
-    public void cancelar(Pedido pedido) {
-        throw new IllegalStateException("Pedido " + getNome() + " não pode ser cancelado");
-    }
 }

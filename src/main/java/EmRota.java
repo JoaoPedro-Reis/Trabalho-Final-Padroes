@@ -1,4 +1,4 @@
-/** State: o entregador saiu com o pedido. Já não pode ser cancelado. */
+/** State: o entregador saiu com o pedido. */
 public class EmRota extends EstadoPedido {
 
     @Override

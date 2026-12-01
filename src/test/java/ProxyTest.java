@@ -23,7 +23,7 @@ public class ProxyTest {
 
     @Test
     public void deveBuscarItemNoCardapioReal() {
-        ConsultaCardapio cardapio = new CardapioProxy();
+        IConsultaCardapio cardapio = new CardapioProxy();
 
         assertTrue(cardapio.buscarPorNome("suco").isPresent());
         assertFalse(cardapio.buscarPorNome("Pizza").isPresent());

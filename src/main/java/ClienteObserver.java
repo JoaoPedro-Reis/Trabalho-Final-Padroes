@@ -3,7 +3,7 @@ import java.util.Collections;
 import java.util.List;
 
 /** Observer: o cliente é avisado de toda mudança de estado do seu pedido. */
-public class ClienteObserver implements ObservadorPedido {
+public class ClienteObserver implements IObservadorPedido {
 
     private final List<String> mensagens = new ArrayList<>();
 
