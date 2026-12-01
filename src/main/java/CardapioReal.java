@@ -1,16 +1,16 @@
 import java.math.BigDecimal;
 import java.util.Optional;
 
-/** Proxy: sujeito real. Montar o cardápio simula uma carga custosa (ex.: leitura do banco). */
+/** Proxy: cria e disponibiliza o cardapio real.  */
 public class CardapioReal implements IConsultaCardapio {
 
     private final Categoria raiz;
 
     public CardapioReal() {
         this.raiz = carregar();
-    }
+    } /// construtor chama carregar() e guarda o cardapio em raiz
 
-    private Categoria carregar() {
+    private Categoria carregar() { /// montagem do cardapio, com suas categorias
         Categoria cardapio = new Categoria("Cardápio");
 
         Categoria lanches = new Categoria("Lanches");
@@ -28,11 +28,14 @@ public class CardapioReal implements IConsultaCardapio {
         return cardapio;
     }
 
+
+/// metodos da interface:
     @Override
     public ComponenteCardapio getRaiz() {
         return raiz;
     }
 
+    /// buscarPorNome é o metodo disponibilizado pra quem usa a interface, buscar é quem percorre as categorias pra achar o item desejado
     @Override
     public Optional<ComponenteCardapio> buscarPorNome(String nome) {
         return buscar(raiz, nome);

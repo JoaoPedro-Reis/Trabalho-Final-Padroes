@@ -31,7 +31,7 @@ public class Categoria extends ComponenteCardapio {
         for (ComponenteCardapio filho : filhos) {
             soma = soma.add(filho.getPreco());
         }
-        return soma.setScale(2, RoundingMode.HALF_UP);
+        return soma;
     }
 
     @Override
