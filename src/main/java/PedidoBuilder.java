@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Builder: monta um Pedido passo a passo (cliente, itens, distância, observação),
+ * Builder: monta um Pedido passo a passo (cliente, itens, distância),
  * valida no build() e entrega os dados ao CriadorPedido (Factory Method),
  * que decide se o pedido é de entrega ou de retirada.
  */
@@ -12,7 +12,6 @@ public class PedidoBuilder {
     private String nomeCliente;
     private final List<ComponenteCardapio> itens = new ArrayList<>();
     private double distanciaKm;
-    private String observacao;
 
     public PedidoBuilder(CriadorPedido criador) {
         if (criador == null) {
@@ -47,11 +46,6 @@ public class PedidoBuilder {
         return this;
     }
 
-    public PedidoBuilder observacao(String observacao) {
-        this.observacao = observacao;
-        return this;
-    }
-
     public Pedido build() {
         if (nomeCliente == null || nomeCliente.isBlank()) {
             throw new IllegalStateException("O pedido precisa de um cliente");
@@ -59,6 +53,6 @@ public class PedidoBuilder {
         if (itens.isEmpty()) {
             throw new IllegalStateException("O pedido precisa de pelo menos um item");
         }
-        return criador.novoPedido(nomeCliente, new ArrayList<>(itens), distanciaKm, observacao);
+        return criador.novoPedido(nomeCliente, new ArrayList<>(itens), distanciaKm);
     }
 }

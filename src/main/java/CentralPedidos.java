@@ -13,24 +13,24 @@ public class CentralPedidos {
     private CentralPedidos() {
     }
 
-    public static synchronized CentralPedidos getInstance() {
+    public static CentralPedidos getInstance() {
         if (instancia == null) {
             instancia = new CentralPedidos();
         }
         return instancia;
     }
 
-    public synchronized int proximoNumero() {
+    public int proximoNumero() {
         ultimoNumero++;
         return ultimoNumero;
     }
 
-    public synchronized void registrar(Pedido pedido) {
+    public void registrar(Pedido pedido) {
         pedidos.add(pedido);
     }
 
     /** Prototype em uso: clona um pedido anterior, numera a cópia e a registra. */
-    public synchronized Pedido repetirPedido(Pedido original) {
+    public Pedido repetirPedido(Pedido original) {
         if (original == null) {
             throw new IllegalArgumentException("Pedido nulo");
         }
@@ -40,12 +40,12 @@ public class CentralPedidos {
         return copia;
     }
 
-    public synchronized List<Pedido> getPedidos() {
+    public List<Pedido> getPedidos() {
         return Collections.unmodifiableList(new ArrayList<>(pedidos));
     }
 
     /** Zera a central (útil para isolar os testes com @BeforeEach). */
-    public synchronized void limpar() {
+    public void limpar() {
         pedidos.clear();
         ultimoNumero = 0;
     }

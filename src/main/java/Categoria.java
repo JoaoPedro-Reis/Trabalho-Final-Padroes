@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Composite: grupo que contém itens e outras categorias (ex.: Lanches, Bebidas).
- * O preço de uma categoria é a soma de tudo que ela contém. Serve p organizar o cardapio
+ * O preço de uma categoria é a soma de tudo que ela contém.
  */
 public class Categoria extends ComponenteCardapio {
 
@@ -40,11 +40,6 @@ public class Categoria extends ComponenteCardapio {
             throw new IllegalArgumentException("Componente nulo");
         }
         filhos.add(componente);
-    }
-
-    @Override
-    public void remover(ComponenteCardapio componente) {
-        filhos.remove(componente);
     }
 
     @Override

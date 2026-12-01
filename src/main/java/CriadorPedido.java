@@ -1,13 +1,12 @@
 import java.util.List;
 
 /**
- * Factory Method: as subclasses decidem qual tipo(entrega ou retirada) de Pedido criar.
+ * Factory Method: as subclasses decidem qual tipo de Pedido criar.
  * Quem monta os dados do pedido é o PedidoBuilder, que chama novoPedido() no final.
  */
 public abstract class CriadorPedido {
 
-    public Pedido novoPedido(String nomeCliente, List<ComponenteCardapio> itens,
-                             double distanciaKm, String observacao) {
+    public Pedido novoPedido(String nomeCliente, List<ComponenteCardapio> itens, double distanciaKm) {
         Pedido pedido = criarPedido();
         pedido.setNumero(CentralPedidos.getInstance().proximoNumero());
         pedido.setNomeCliente(nomeCliente);
@@ -15,7 +14,6 @@ public abstract class CriadorPedido {
             pedido.adicionarItem(item);
         }
         pedido.setDistanciaKm(distanciaKm);
-        pedido.setObservacao(observacao);
         CentralPedidos.getInstance().registrar(pedido);
         return pedido;
     }

@@ -3,24 +3,18 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Memento:
+ * Memento: foto imutável do que pode ser editado no pedido (os itens).
  * Só o Pedido deve ler o conteúdo; quem guarda o memento (HistoricoPedido) não mexe nele.
  */
 public class PedidoMemento {
 
     private final List<ComponenteCardapio> itens;
-    private final String observacao;
 
-    PedidoMemento(List<ComponenteCardapio> itens, String observacao) {
+    PedidoMemento(List<ComponenteCardapio> itens) {
         this.itens = Collections.unmodifiableList(new ArrayList<>(itens));
-        this.observacao = observacao;
     }
 
     List<ComponenteCardapio> getItens() {
         return itens;
-    }
-
-    String getObservacao() {
-        return observacao;
     }
 }

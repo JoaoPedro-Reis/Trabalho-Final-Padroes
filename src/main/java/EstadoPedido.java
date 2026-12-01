@@ -6,7 +6,7 @@ public abstract class EstadoPedido {
 
     public abstract String getNome();
 
-    /** Só o estado inicial permite editar o pedido (itens, observação, desfazer). */
+    /** Só o estado inicial permite editar o pedido (itens, desfazer). */
     public boolean podeEditar() {
         return false;
     }

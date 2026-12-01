@@ -16,7 +16,6 @@ public abstract class Pedido implements Cloneable {
     private int numero;
     private String nomeCliente;
     private List<ComponenteCardapio> itens = new ArrayList<>();
-    private String observacao;
     private double distanciaKm;
     private BigDecimal totalPago = BigDecimal.ZERO;
     private HistoricoPedido historico = new HistoricoPedido();
@@ -65,15 +64,6 @@ public abstract class Pedido implements Cloneable {
         return soma.setScale(2, RoundingMode.HALF_UP);
     }
 
-    public String getObservacao() {
-        return observacao;
-    }
-
-    public void setObservacao(String observacao) {
-        exigirEdicao();
-        this.observacao = observacao;
-    }
-
     public double getDistanciaKm() {
         return distanciaKm;
     }
@@ -119,7 +109,6 @@ public abstract class Pedido implements Cloneable {
         pagar(calculo, 1);
     }
 
-    /** O cliente escolhe a estratégia (Pix, Dinheiro, Débito, Crédito...). */
     public void pagar(CalculoPagamento calculo, int parcelas) {
         if (calculo == null) {
             throw new IllegalArgumentException("Forma de pagamento inválida");
@@ -163,10 +152,6 @@ public abstract class Pedido implements Cloneable {
         observadores.add(observador);
     }
 
-    public void removerObservador(ObservadorPedido observador) {
-        observadores.remove(observador);
-    }
-
     private void notificar() {
         for (ObservadorPedido observador : new ArrayList<>(observadores)) {
             observador.atualizar(this);
@@ -198,16 +183,15 @@ public abstract class Pedido implements Cloneable {
 
     // ---------------------------------------------------------------- Memento
 
-    /** Tira uma foto do estado editável (itens e observação). */
+    /** Tira uma foto do estado editável (os itens). */
     public PedidoMemento criarMemento() {
-        return new PedidoMemento(itens, observacao);
+        return new PedidoMemento(itens);
     }
 
     /** Volta o pedido ao estado da foto. Só é permitido enquanto o pedido pode ser editado. */
     public void restaurar(PedidoMemento memento) {
         exigirEdicao();
         this.itens = new ArrayList<>(memento.getItens());
-        this.observacao = memento.getObservacao();
     }
 
     /** Guarda o estado atual no histórico, para poder desfazer depois. */

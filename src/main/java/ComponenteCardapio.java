@@ -3,7 +3,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Composite: contrato comum a folhas (Item) e compostos (Categoria).
+ * Composite: componente comum a folhas (Item) e compostos (Categoria).
  * Também é a base do Decorator (AdicionalDecorator).
  */
 public abstract class ComponenteCardapio {
@@ -21,10 +21,6 @@ public abstract class ComponenteCardapio {
     }
 
     public void adicionar(ComponenteCardapio componente) {
-        throw new UnsupportedOperationException("Este componente não aceita filhos");
-    }
-
-    public void remover(ComponenteCardapio componente) {
         throw new UnsupportedOperationException("Este componente não aceita filhos");
     }
 }

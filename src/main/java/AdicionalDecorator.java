@@ -3,7 +3,7 @@ import java.math.BigDecimal;
 /**
  * Decorator: embrulha um Lanche e acrescenta nome e preço de um adicional.
  * Como também é um Lanche, os decorators podem ser empilhados:
- * new Molho(new Bacon(new Hamburguer())).
+ * new Salada(new Bacon(new Hamburguer())).
  */
 public abstract class AdicionalDecorator extends Lanche {
 
